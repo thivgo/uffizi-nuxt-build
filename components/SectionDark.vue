@@ -1,33 +1,36 @@
-<script setup lang="ts">
+<script setup>
+import { ref, onMounted } from 'vue'
 import { Briefcase, User, Star, TrendingUp, ShieldCheck } from 'lucide-vue-next'
 
-const { data, status } = await useAsyncData('darkSectionData', () => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve({
-        features: [
-          {
-            title: 'Para Empresas',
-            desc: 'Soluções completas para grandes equipes. Gestão de estoque, tamanhos personalizados e logística integrada.',
-            icon: 'Briefcase',
-            image: 'https://placehold.co/400x400/222222/690A0A?text=Worker+3D'
-          },
-          {
-            title: 'Para Empreendedores',
-            desc: 'Pequenos lotes com alta qualidade. Ideal para startups e pequenos negócios que querem profissionalizar a imagem.',
-            icon: 'User',
-            image: 'https://placehold.co/400x400/222222/690A0A?text=Entrepreneur+3D'
-          }
-        ],
-        timeline: [
-          { year: '2021', title: 'Fundação', desc: 'Início das operações em SP.' },
-          { year: '2022', title: 'Expansão', desc: 'Abertura de nova fábrica.' },
-          { year: '2023', title: 'Tecnologia', desc: 'Plataforma de gestão digital.' },
-          { year: '2024', title: 'Internacional', desc: 'Primeiros contratos globais.' },
-        ]
-      })
-    }, 2000)
-  })
+const status = ref('pending')
+const data = ref(null)
+
+onMounted(async () => {
+  setTimeout(() => {
+    data.value = {
+      features: [
+        {
+          title: 'Para Empresas',
+          desc: 'Soluções completas para grandes equipes. Gestão de estoque, tamanhos personalizados e logística integrada.',
+          icon: 'Briefcase',
+          image: 'https://placehold.co/400x400/222222/690A0A?text=Worker+3D'
+        },
+        {
+          title: 'Para Empreendedores',
+          desc: 'Pequenos lotes com alta qualidade. Ideal para startups e pequenos negócios que querem profissionalizar a imagem.',
+          icon: 'User',
+          image: 'https://placehold.co/400x400/222222/690A0A?text=Entrepreneur+3D'
+        }
+      ],
+      timeline: [
+        { year: '2021', title: 'Fundação', desc: 'Início das operações em SP.' },
+        { year: '2022', title: 'Expansão', desc: 'Abertura de nova fábrica.' },
+        { year: '2023', title: 'Tecnologia', desc: 'Plataforma de gestão digital.' },
+        { year: '2024', title: 'Internacional', desc: 'Primeiros contratos globais.' },
+      ]
+    }
+    status.value = 'success'
+  }, 2000)
 })
 </script>
 
@@ -116,12 +119,6 @@ const { data, status } = await useAsyncData('darkSectionData', () => {
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-20 translate-y-[1px]">
-        <svg class="relative block w-[calc(100%+1.3px)] h-[80px] md:h-[120px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C86,76.5,186,67,321.39,56.44Z" class="fill-brand-red"></path>
-        </svg>
     </div>
   </section>
 </template>

@@ -1,5 +1,19 @@
-<script setup lang="ts">
-const isLoginOpen = useLoginModal()
+<script setup>
+import { defineAsyncComponent, ref, provide } from 'vue'
+import TheNavbar from './components/TheNavbar.vue'
+import TheFooter from './components/TheFooter.vue'
+
+// Define state locally
+const isLoginOpen = ref(false)
+
+// Provide to all descendants
+provide('isLoginOpen', isLoginOpen)
+
+const LoginModal = defineAsyncComponent(() => import('./components/LoginModal.vue'))
+
+const closeLogin = () => {
+  isLoginOpen.value = false
+}
 </script>
 
 <template>
@@ -8,12 +22,16 @@ const isLoginOpen = useLoginModal()
     <TheNavbar />
     
     <main>
-      <NuxtPage />
+      <RouterView v-slot="{ Component }">
+        <transition name="page" mode="out-in">
+          <component :is="Component" />
+        </transition>
+      </RouterView>
       
       <TheFooter />
     </main>
 
-    <LazyLoginModal v-if="isLoginOpen" :is-open="isLoginOpen" @close="isLoginOpen = false" />
+    <LoginModal v-if="isLoginOpen" :is-open="isLoginOpen" @close="closeLogin" />
   </div>
 </template>
 

@@ -1,3 +1,5 @@
-import { useState } from '#app'
+import { ref } from 'vue'
 
-export const useLoginModal = () => useState<boolean>('loginModal', () => false)
+const isLoginOpen = ref(false)
+
+export const useLoginModal = () => isLoginOpen

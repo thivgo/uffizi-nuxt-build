@@ -1,17 +1,55 @@
-<!doctype html>
-<html>
-<head><link rel="stylesheet" href="/index.css">
-</head>
-<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uffizi Uniformes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#690A0A',
+              bright: '#C41E1E',
+              dark: '#111111',
+              card: '#1A1A1A',
+              light: '#F8F8F8',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Poppins', 'sans-serif'],
+          },
+          backgroundImage: {
+            'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Essential Libraries for Browser-based Vue -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue3-sfc-loader/dist/vue3-sfc-loader.js"></script>
 <script type="importmap">
 {
   "imports": {
+    "nuxt/": "https://esm.sh/nuxt@^4.3.0/",
     "tailwindcss": "https://esm.sh/tailwindcss@^4.1.18",
-    "nuxt/": "https://esm.sh/nuxt@^4.2.2/"
+    "vue": "https://esm.sh/vue@^3.5.27"
   }
 }
 </script>
-
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <div id="app"></div>
+  <!-- Main entry point with version bump to force refresh -->
+  <script type="module" src="./index.tsx?v=20"></script>
 <script type="module" src="/index.tsx"></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
-<script setup lang="ts">
+<script setup>
+import { inject } from 'vue'
 import { Menu } from 'lucide-vue-next'
-const isLoginOpen = useLoginModal()
+
+const isLoginOpen = inject('isLoginOpen')
 </script>
 
 <template>
@@ -25,7 +27,7 @@ const isLoginOpen = useLoginModal()
           <Menu class="w-6 h-6" />
         </button>
         <button 
-          @click="isLoginOpen = true"
+          @click="isLoginOpen.value = true"
           class="hidden md:block px-6 py-2 bg-brand-red text-white text-sm font-semibold rounded-full hover:bg-brand-bright transition-all shadow-lg shadow-brand-red/30"
         >
           LOGIN

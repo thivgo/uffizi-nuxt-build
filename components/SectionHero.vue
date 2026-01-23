@@ -1,22 +1,25 @@
-<script setup lang="ts">
-const isLoginOpen = useLoginModal()
+<script setup>
+import { ref, onMounted } from 'vue'
 
-const { data, status } = await useAsyncData('heroData', () => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve({
-        title: 'Reimaginando uniformes para sua empresa.',
-        description: 'Uniformes modernos, confortáveis e com a identidade da sua marca. Descubra como podemos transformar a imagem do seu time com estilo e profissionalismo.',
-        img: 'https://placehold.co/600x800/800000/FFFFFF?text=3D+Illustration\nPeople+In+Uniform'
-      })
-    }, 1500)
-  })
+const status = ref('pending')
+const data = ref(null)
+
+onMounted(async () => {
+  // Simulate delay
+  setTimeout(() => {
+    data.value = {
+      title: 'Reimaginando uniformes para sua empresa.',
+      description: 'Uniformes modernos, confortáveis e com a identidade da sua marca. Descubra como podemos transformar a imagem do seu time com estilo e profissionalismo.',
+      img: 'https://placehold.co/600x800/800000/FFFFFF?text=3D+Illustration\nPeople+In+Uniform'
+    }
+    status.value = 'success'
+  }, 1500)
 })
 </script>
 
 <template>
-  <section class="relative pt-24 pb-32 md:pt-32 lg:pt-40 bg-brand-light overflow-hidden">
-    <div class="container mx-auto px-6 relative z-10">
+  <section class="relative pt-24 pb-20 md:pt-32 lg:pt-40 bg-brand-light overflow-hidden min-h-[85vh] flex flex-col justify-center">
+    <div class="container mx-auto px-6 relative z-20">
       
       <div v-if="status === 'pending'" class="grid md:grid-cols-2 gap-12 items-center animate-pulse">
         <div class="space-y-6">
@@ -66,12 +69,6 @@ const { data, status } = await useAsyncData('heroData', () => {
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-20">
-      <svg class="relative block w-[calc(100%+1.3px)] h-[80px] md:h-[150px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M985.66,92.83C906.67,72,823.78,31,432.84,52.47,243.62,62.86,96.34,136.16,0,105.14V320H1200V105.14C1138.89,118.89,1053.48,110.74,985.66,92.83Z" class="fill-brand-dark"></path>
-      </svg>
     </div>
   </section>
 </template>
